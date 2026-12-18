@@ -2,7 +2,7 @@
 
 if [ -d "$HOME/.tmux/plugins/tpm" ]; then
   ok "TPM already installed"
-elif [ -x /opt/homebrew/opt/tpm/share/tpm/tpm ]; then
+elif [ -x "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/tpm/share/tpm/tpm" ]; then
   ok "TPM installed via Homebrew"
 else
   info "Installing TPM..."

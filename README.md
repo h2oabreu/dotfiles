@@ -11,13 +11,13 @@ Opinionated, terminal-first developer environment for macOS and headless Linux m
 - **zsh** -- Oh My Zsh with robbyrussell theme, herdr autostart
 - **1Password SSH** -- SSH agent backed by 1Password on macOS (auto-skipped on Linux)
 - **k9s** -- Kubernetes TUI with Everforest Dark Hard skin
-- **Kubernetes tools** -- kubectl, helm, kind, k9s (Brewfile on macOS, binary downloads on Linux)
+- **Kubernetes tools** -- kubectl, helm, kind, k9s (from the Brewfile on both platforms)
 - **fzf** -- fuzzy finder for history, files, and directories
 - **Dev layouts** -- `tdl`, `tdlm`, `tsl` functions for editor + AI + terminal pane arrangements
 
 ## Quick start
 
-### macOS
+Same command on macOS and Linux:
 
 ```bash
 git clone https://github.com/hugomiguelabreu/dotfiles.git ~/dotfiles
@@ -25,25 +25,16 @@ cd ~/dotfiles
 ./install.sh
 ```
 
-### Linux (headless dev machine)
-
-```bash
-git clone https://github.com/hugomiguelabreu/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./install-server.sh
-```
-
-Supports Debian/Ubuntu (apt) and Fedora/RHEL (dnf). Sets zsh as default shell and installs k8s tools from official binaries.
+On Linux it first installs Homebrew's prerequisites (compiler toolchain, curl, git, zsh) via apt or dnf, installs Homebrew to `/home/linuxbrew/.linuxbrew`, runs the same Brewfile (macOS-only casks and yabai/skhd are skipped with `if OS.mac?`), and sets zsh as the default shell. `install-server.sh` still works and just runs `install.sh`.
 
 Then edit `~/.zshrc.local` for machine-specific config (corporate certs, SDKMAN, NVM, etc.).
 
 ## Architecture
 
-Two entry points, one shared pipeline -- no OS branching in config files:
+One entry point, one shared pipeline -- Homebrew on both platforms:
 
 ```
-install.sh          # macOS: Homebrew + Brewfile → source install-common.sh
-install-server.sh   # Linux: apt/dnf packages + chsh → source install-common.sh
+install.sh          # Linux prereqs + chsh, Homebrew + Brewfile → source install-common.sh
 install-common.sh   # Shared: scripts, symlinks, TPM, validation
 ```
 
@@ -56,10 +47,10 @@ Config files use each tool's native conditional syntax instead of bash if/else:
 
 ```
 dotfiles/
-├── install.sh              # macOS entry point (Homebrew)
-├── install-server.sh       # Linux entry point (apt/dnf)
+├── install.sh              # Entry point, macOS and Linux (Homebrew)
+├── install-server.sh       # Alias for install.sh
 ├── install-common.sh       # Shared pipeline
-├── Brewfile                # Homebrew packages (macOS only)
+├── Brewfile                # Homebrew packages (mac-only entries guarded)
 ├── symlinks                # source:destination mappings
 ├── scripts/                # Tool installers (run in sorted order)
 │   ├── 01-oh-my-zsh.sh
@@ -86,7 +77,7 @@ dotfiles/
 
 ## How it works
 
-Both `install.sh` and `install-server.sh` install platform-specific packages, then source `install-common.sh` which:
+`install.sh` installs Homebrew and the Brewfile, then sources `install-common.sh` which:
 
 1. Runs `scripts/*.sh` in sorted order (Oh My Zsh, SDKMAN, NVM, TPM, k8s tools)
 2. Creates symlinks from the `symlinks` file (backs up existing configs to `*.bak`)

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Shared install pipeline — sourced by install.sh (macOS) and install-server.sh (Linux).
-# Expects $DOTFILES to be set and helpers (info, ok, warn) to be exported.
+# Shared install pipeline — sourced by install.sh (macOS and Linux).
+# Expects $DOTFILES to be set, helpers (info, ok, warn) to be exported, and
+# brew shellenv to have been evaluated (HOMEBREW_PREFIX).
 
 # ─── Tool install scripts ──────────────────────────────────
 # Run BEFORE symlinks so that installers (e.g. Oh My Zsh) that create
@@ -53,7 +54,7 @@ if [ ! -f "$HOME/.ssh/config.local" ]; then
 fi
 
 # ─── TPM plugin install ──────────────────────────────────────
-TPM_BIN="/opt/homebrew/opt/tpm/share/tpm/bin/install_plugins"
+TPM_BIN="${HOMEBREW_PREFIX:-/opt/homebrew}/opt/tpm/share/tpm/bin/install_plugins"
 [ -x "$TPM_BIN" ] || TPM_BIN="$HOME/.tmux/plugins/tpm/bin/install_plugins"
 if [ -x "$TPM_BIN" ]; then
   info "Installing tmux plugins via TPM..."
@@ -89,7 +90,7 @@ fi
 # ─── Done ────────────────────────────────────────────────────
 problems=0
 
-# Set by install.sh (macOS only); install-server.sh leaves it unset.
+# Set by install.sh when brew bundle fails.
 if [[ "${DOTFILES_BUNDLE_FAILED:-0}" == "1" ]]; then
   problems=1
   echo ""

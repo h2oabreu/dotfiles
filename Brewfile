@@ -1,9 +1,12 @@
+# Shared by macOS and Linux (Homebrew on Linux). macOS-only entries are guarded
+# with `if OS.mac?` so `brew bundle` succeeds on both.
+
 # Taps
-tap "asmvik/formulae" # formerly koekeishiya/formulae (yabai, skhd)
+tap "asmvik/formulae" if OS.mac? # formerly koekeishiya/formulae (yabai, skhd)
 tap "common-fate/granted"
 
 # --- Terminal & Shell ---
-cask "ghostty"
+cask "ghostty" if OS.mac?
 brew "herdr" # default multiplexer; autostarts from zshrc
 brew "tmux"  # kept as a fallback, no longer autostarts
 brew "fzf"
@@ -26,7 +29,7 @@ brew "ruby"
 brew "openssl@3"
 
 # --- Containers & K8s ---
-cask "podman-desktop"
+cask "podman-desktop" if OS.mac?
 brew "kubectl"
 brew "kind"
 brew "helm"
@@ -35,12 +38,12 @@ brew "helm"
 brew "awscli"
 brew "granted"
 
-# --- Window Management ---
-brew "asmvik/formulae/yabai", trusted: true # Homebrew 6+ refuses untrusted third-party taps
-brew "asmvik/formulae/skhd", trusted: true
+# --- Window Management (macOS only) ---
+brew "asmvik/formulae/yabai", trusted: true if OS.mac? # Homebrew 6+ refuses untrusted third-party taps
+brew "asmvik/formulae/skhd", trusted: true if OS.mac?
 
 # --- Apps ---
-cask "1password"
+cask "1password" if OS.mac?
 cask "1password-cli"
 
 # --- tmux ---

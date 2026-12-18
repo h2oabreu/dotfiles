@@ -1,5 +1,9 @@
-# --- Homebrew ---
-[[ -f /opt/homebrew/bin/brew ]] && eval "$(/opt/homebrew/bin/brew shellenv)"
+# --- Homebrew (macOS: /opt/homebrew or /usr/local, Linux: /home/linuxbrew) ---
+for _brew in /opt/homebrew/bin/brew /usr/local/bin/brew \
+             /home/linuxbrew/.linuxbrew/bin/brew "$HOME/.linuxbrew/bin/brew"; do
+  [[ -x "$_brew" ]] && { eval "$("$_brew" shellenv)"; break; }
+done
+unset _brew
 
 # Bail early in non-interactive shells (scp, scripts, ssh remote commands)
 [[ -o interactive ]] || return
@@ -34,7 +38,7 @@ source $ZSH/oh-my-zsh.sh
 # --- Editor ---
 export EDITOR="nvim"
 
-# --- XDG (use ~/.config on macOS, consistent with nvim/k9s) ---
+# --- XDG (use ~/.config everywhere, consistent with nvim/k9s) ---
 export XDG_CONFIG_HOME="$HOME/.config"
 
 # --- Colors ---
@@ -44,7 +48,6 @@ export LSCOLORS="Gxfxcxdxbxegedabagacad"
 # --- Aliases ---
 alias k="kubectl"
 command -v podman &>/dev/null && alias docker="podman"
-alias docker="podman"
 # granted: `source assume` so AWS_* exports land in the parent shell
 command -v assume &>/dev/null && alias assume="source assume"
 
@@ -69,8 +72,10 @@ if command -v aws_completer &>/dev/null; then
 fi
 
 # --- PATH ---
-[[ -d /opt/homebrew/opt/openssl@3/bin ]] && export PATH="/opt/homebrew/opt/openssl@3/bin:$PATH"
-[[ -d /opt/homebrew/opt/ruby/bin ]] && export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
+if [[ -n "$HOMEBREW_PREFIX" ]]; then
+  [[ -d "$HOMEBREW_PREFIX/opt/openssl@3/bin" ]] && export PATH="$HOMEBREW_PREFIX/opt/openssl@3/bin:$PATH"
+  [[ -d "$HOMEBREW_PREFIX/opt/ruby/bin" ]] && export PATH="$HOMEBREW_PREFIX/opt/ruby/bin:$PATH"
+fi
 export PATH="$HOME/.local/bin:$PATH"
 
 # --- fzf ---

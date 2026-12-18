@@ -12,11 +12,8 @@ configured and installed but no longer autostarts -- see the tmux section below.
 ## Install & Test Commands
 
 ```bash
-# Full bootstrap (macOS)
+# Full bootstrap (macOS and Linux -- same command, Homebrew on both)
 ./install.sh
-
-# Full bootstrap (Linux server)
-./install-server.sh
 
 # Validate tmux config
 tmux -L _cfg_check -f ~/.tmux.conf start-server \; kill-server
@@ -34,7 +31,7 @@ brew bundle --file=~/dotfiles/Brewfile
 
 ## Architecture
 
-**Orchestration:** `install.sh` (macOS) and `install-server.sh` (Linux) both source `install-common.sh`, which runs the shared pipeline:
+**Orchestration:** `install.sh` handles both macOS and Linux. On Linux it installs Homebrew prerequisites via apt/dnf and sets zsh as the login shell; on both it installs Homebrew (`/opt/homebrew` or `/home/linuxbrew/.linuxbrew`) and runs `brew bundle`. `install-server.sh` is just an alias that execs `install.sh`. It then sources `install-common.sh`, which runs the shared pipeline:
 1. Execute `scripts/*.sh` in sorted order (numbered prefixes: `01-`, `02-`, etc.) — runs BEFORE symlinks so installers don't overwrite managed configs
 2. Read `symlinks` file (format: `src:dst`) and create symlinks via `symlink()` function, backing up existing files to `*.bak`
 3. Create `~/.zshrc.local` and `~/.ssh/config.local` from examples (never committed)
@@ -45,6 +42,12 @@ brew bundle --file=~/dotfiles/Brewfile
 **Machine-specific config** goes in `~/.zshrc.local` (from `zsh/zshrc.local.example`) — certs, language managers, private PATH entries. Never committed.
 
 ## Conventions
+
+### Cross-platform
+- Never hard-code `/opt/homebrew`: use `$HOMEBREW_PREFIX` (set by `brew shellenv` in both
+  `install.sh` and `zsh/zshrc`). tmux can't read it, so `tmux.conf` checks both prefixes
+- macOS-only Brewfile entries (casks except `1password-cli`, yabai, skhd, their tap) end
+  with `if OS.mac?` so `brew bundle` exits 0 on Linux
 
 ### Install scripts (`scripts/`)
 - Numbered prefixes control execution order

@@ -7,7 +7,7 @@ fi
 
 # SDKMAN requires bash 4+. macOS ships bash 3.2, so prefer Homebrew's bash.
 BASH_BIN="bash"
-for candidate in /opt/homebrew/bin/bash /usr/local/bin/bash; do
+for candidate in "${HOMEBREW_PREFIX:-/opt/homebrew}/bin/bash" /usr/local/bin/bash; do
   [ -x "$candidate" ] && BASH_BIN="$candidate" && break
 done
 
