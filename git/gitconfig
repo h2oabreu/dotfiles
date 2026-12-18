@@ -1,6 +1,6 @@
 [user]
 	name = Hugo Abreu
-	email = hugo.miguel.abreu@gmail.com
+	email = 6619758+hugomiguelabreu@users.noreply.github.com
 [filter "lfs"]
 	process = git-lfs filter-process
 	required = true
