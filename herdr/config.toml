@@ -16,6 +16,11 @@ prefix = "ctrl+space"
 # (see the `[` note in tmux.conf), fall back to "prefix+v".
 split_vertical = "prefix+|"
 
+# prefix+shift+g is herdr's default for new_worktree, and built-in actions win
+# over [[keys.command]] (config check does not flag the clash). Move it off so
+# shift+g can open a bare Ghostty window, matching tmux's Prefix+G.
+new_worktree = "prefix+alt+g"
+
 # Open a bare Ghostty window (no herdr, no tmux) -- useful for SSH sessions.
 # Port of tmux's `Prefix+G`. shift+g because plain prefix+g is herdr's `goto`.
 [[keys.command]]
