@@ -69,7 +69,7 @@ Palette-driven approach: tmux uses Catppuccin plugin with Everforest Dark Hard c
 - Autostarts from the END of `zsh/zshrc` -- it needs `~/.local/bin` on PATH, which
   happens partway down the file, so the block cannot be moved up with the tmux one
 - Guards: skipped when `DOTFILES_NO_HERDR=1`, inside an existing pane (`HERDR_ENV=1`),
-  inside tmux (`$TMUX`), or without a TTY. Never fatal -- a failed launch leaves a shell
+  inside a herdr-app terminal (`HC_TERMINAL_ID`, set by herdr-core), inside tmux (`$TMUX`), or without a TTY. Never fatal -- a failed launch leaves a shell
 - Validate with `herdr config check` (strict: it reports unknown keys)
 - Reload a running server without restarting: `hrdrrc`
 - Aliases and completions come from the `herdr` Oh My Zsh plugin (see `plugins=` line)

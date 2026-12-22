@@ -173,11 +173,13 @@ export NVM_DIR="$HOME/.nvm"
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
 
 # --- herdr autostart (keep last: ~/.zshrc.local may set DOTFILES_NO_HERDR) ---
-# Only for a real interactive TTY, never inside an existing herdr pane or a
-# tmux session, and never fatal -- a failed launch must leave a usable shell.
+# Only for a real interactive TTY, never inside an existing herdr pane, a
+# herdr-app terminal (herdr-core sets HC_TERMINAL_ID) or a tmux session, and
+# never fatal -- a failed launch must leave a usable shell.
 # herdr needs ~/.local/bin, which only joins PATH above, so this cannot move up.
 if [[ "$DOTFILES_NO_HERDR" != "1" ]] \
   && [[ "$HERDR_ENV" != "1" ]] \
+  && [[ -z "$HC_TERMINAL_ID" ]] \
   && [[ -z "$TMUX" ]] \
   && [[ -t 0 ]] \
   && command -v herdr &>/dev/null; then
